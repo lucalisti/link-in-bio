@@ -10,6 +10,7 @@ const TZ = A.timeZone || "America/Chicago";            // everyone sees the same
 const TOTAL = A.total || 24;
 const [SY, SM, SD] = A.start.split("-").map(Number);
 const [DH, DM] = String(A.dropTime || "18:00").split(":").map(Number);
+const DROP_LABEL = (DH % 12 || 12) + (DM ? ":" + String(DM).padStart(2, "0") : "") + (DH < 12 ? "am" : "pm");   // "18:00" → "6pm"
 const ok = u => typeof u === "string" && /^https:\/\//.test(u) && !u.includes("YOUR_");
 
 /* A wall-clock time in TZ → the real moment (handles any viewer's time zone). */
@@ -64,7 +65,7 @@ function build(today) {
   $("advent-sub").textContent =
     today < 1 ? `${TOTAL} days · starts ${new Date(dayStart(1)).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" })}`
     : today > TOTAL ? `${opened.length} of ${TOTAL} done`
-    : `Day ${today} of ${TOTAL}`;
+    : `Day ${today} of ${TOTAL} · new episode ${DROP_LABEL}`;
 
   $("doors").innerHTML = Array.from({ length: TOTAL }, (_, i) => {
     const n = i + 1, c = byDay[n];
@@ -76,6 +77,8 @@ function build(today) {
         + "</li>";
     }
     if (n === today) return `<li class="door shut today" aria-label="Day ${n}: today's challenge, coming soon"><span class="num">${n}</span><span class="tag">Today</span>${BOW}<span class="clock mini" id="gift-clock" role="img"></span></li>`;
+    // A past day with no episode filled in yet (posted late): a quieter "soon" door, not a mystery "?"
+    if (n < today) return `<li class="door shut late" aria-label="Day ${n}: episode coming soon"><span class="num">${n}</span><span class="soon">Soon</span></li>`;
     if (n === TOTAL) return `<li class="door shut last" aria-label="Day ${n}: the finale, not revealed yet"><span class="num">${n}</span>${STAR}</li>`;
     return `<li class="door shut" aria-label="Day ${n}: not revealed yet"><span class="num">${n}</span><span class="q" aria-hidden="true">?</span></li>`;
   }).join("");

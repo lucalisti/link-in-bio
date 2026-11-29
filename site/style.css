@@ -87,7 +87,7 @@ h2{font:400 .75rem var(--mono);color:var(--muted);text-transform:uppercase;lette
 /* ===== December challenge calendar (advent.js) =====
    "?" doors match the flip tiles · today = wrapped gift with a countdown · opened = cards */
 .advent{display:flex;flex-direction:column;gap:14px}
-.advent-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.advent-head{display:flex;flex-direction:column;gap:4px}
 .advent-head h2{margin:0;display:flex;align-items:center;gap:7px}
 .advent-head .snow{width:14px;height:14px;color:var(--pine);flex:none}
 .advent-head .d{font:400 .75rem var(--mono);color:var(--muted)}
@@ -100,6 +100,9 @@ h2{font:400 .75rem var(--mono);color:var(--muted);text-transform:uppercase;lette
 .door.shut::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:var(--hinge)}
 .door.shut .num{opacity:.55}
 .door .q{font:600 1.6rem var(--mono);line-height:1;opacity:.9}
+.door.shut.late{background:none;border:1px dashed var(--line);color:var(--muted)}
+.door.shut.late::after{display:none}
+.door.late .soon{font:600 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
 .door .star{width:26px;height:26px;color:var(--gold);position:relative;z-index:1}
 
 /* today: red gift, ribbon, bow, countdown to the drop */
