@@ -48,7 +48,10 @@ let prev = 0;
 });
 
 if (c.advent) {
-  const a = c.advent, total = a.total || 24, seen = new Set();
+  const a = c.advent, total = (a.total || 24) + (a.finale === false ? 0 : 1), seen = new Set();
+  // Today's date in Chicago, to stop future challenges from being published early (config.js is public).
+  const chicagoToday = new Intl.DateTimeFormat("en-CA", { timeZone: a.timeZone || "America/Chicago" }).format(new Date());
+  const dateOfDay = n => { const [y, m, d] = (a.start || "2000-01-01").split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n - 1)).toISOString().slice(0, 10); };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.start || "")) errors.push(`advent "start" must look like 2026-12-01`);
   for (const k of ["playlist", "suggest"])
     if (a[k] && !/^https:\/\//.test(a[k])) errors.push(`advent "${k}" must start with https:// (or be "")`);
@@ -59,6 +62,8 @@ if (c.advent) {
     if (seen.has(d.day)) errors.push(`advent day ${d.day} is listed twice`);
     seen.add(d.day);
     if (!d.title) errors.push(`advent day ${d.day} has no title`);
+    if (dateOfDay(d.day) > chicagoToday && !process.env.ALLOW_FUTURE_DAYS)
+      errors.push(`advent day ${d.day} is dated ${dateOfDay(d.day)}, but it's only ${chicagoToday} in Chicago. Everything in site/ is public, so this would spoil it. Add it on its day.`);
     for (const k of ["ig", "yt", "tt", "href"])
       if (d[k] && !/^https:\/\//.test(d[k])) errors.push(`advent day ${d.day} "${k}" link must start with https://`);
     if (!d.ig && !d.yt && !d.tt && !d.href) warnings.push(`advent day ${d.day} has no episode link yet (card will say "coming soon")`);

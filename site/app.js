@@ -1,4 +1,3 @@
-/* All content lives in config.js — edit that file, not this one. */
 const CONFIG = window.CONFIG;
 if (!CONFIG) {
   document.querySelector("main").innerHTML = '<p class="draft">config.js has a typo (or is missing). Check for a missing quote or comma near the line you last changed.</p>';
@@ -9,7 +8,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const live = x => x && x.href && !String(x.href).includes("YOUR_");
 
-/* ---- Icons (24×24) ---- */
 const ICONS = {
   mail: '<path fill="currentColor" d="M2 6.5A1.5 1.5 0 0 1 3.5 5h17A1.5 1.5 0 0 1 22 6.5v.4l-10 6.2L2 6.9v-.4zm0 2.8v8.2A1.5 1.5 0 0 0 3.5 19h17a1.5 1.5 0 0 0 1.5-1.5V9.3l-10 6.2L2 9.3z"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.4" cy="6.6" r="1.35" fill="currentColor"/>',
@@ -20,7 +18,6 @@ const ICONS = {
 const LABELS = { mail: "Email", instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok", strava: "Strava" };
 const svg = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 
-/* ---- Profile ---- */
 $("name").textContent = CONFIG.name;
 $("bio").textContent = CONFIG.bio || "";
 if (CONFIG.photo) { $("avatar").src = CONFIG.photo; $("avatar").alt = CONFIG.name; $("avatar").hidden = false; }
@@ -30,7 +27,6 @@ $("socials").innerHTML = (CONFIG.socials || []).filter(live).map(s => {
   return `<li><a href="${esc(s.href)}"${ext ? ' target="_blank" rel="noopener"' : ""} aria-label="${esc(LABELS[s.icon] || s.icon)}">${svg(s.icon)}</a></li>`;
 }).join("");
 
-/* ---- Link cards ---- */
 $("links").innerHTML = (CONFIG.links || []).filter(live).map(l => {
   const thumb = l.image
     ? `<span class="thumb"><img src="${esc(l.image)}" alt=""></span>`
@@ -38,7 +34,6 @@ $("links").innerHTML = (CONFIG.links || []).filter(live).map(l => {
   return `<li><a href="${esc(l.href)}" target="_blank" rel="noopener">${thumb}<span class="t">${esc(l.title)}${l.sub ? `<span class="s">${esc(l.sub)}</span>` : ""}</span><span aria-hidden="true"></span></a></li>`;
 }).join("");
 
-/* ---- Flip tiles ---- */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const face = (half, v) => { half.firstChild.textContent = v; };
 function mkFlap(v) {
@@ -56,7 +51,7 @@ function setFlap(f, v, delay = 0) {
   f.append(ft, fb);
   fb.addEventListener("animationend", () => { face(b, v); ft.remove(); fb.remove(); }, { once: true });
 }
-/* A clock = groups of tiles, e.g. [[3,"d"],[2,"h"],[2,"m"]] */
+
 function mkClock(el, spec) {
   el.innerHTML = "";
   const flaps = [];
@@ -69,7 +64,6 @@ function mkClock(el, spec) {
   return flaps;
 }
 
-/* ---- Races ---- */
 const races = (CONFIG.races || []).map(r => {
   const [y, m, d] = r.date.split("-").map(Number);
   const t = new Date(y, m - 1, d, r.hour ?? CONFIG.raceHour ?? 7);
@@ -78,16 +72,15 @@ const races = (CONFIG.races || []).map(r => {
 });
 const parts = ms => { const mins = Math.floor(ms / 6e4); return { d: Math.floor(mins / 1440), h: Math.floor(mins / 60) % 24, m: mins % 60 }; };
 const pad = (n, w) => String(Math.min(n, 10 ** w - 1)).padStart(w, "0");
-const dayWidth = ms => Math.max(2, String(parts(ms).d).length);   // 2 tiles, or 3 when 100+ days out
+const dayWidth = ms => Math.max(2, String(parts(ms).d).length);
 
 let heroKey = null, heroFlaps = null, listKey = null, listRows = [];
 
 function render(stagger) {
   const now = Date.now();
-  const upcoming = races.filter(r => r.t - now > -12 * 36e5);   // keep race day visible until ~evening
+  const upcoming = races.filter(r => r.t - now > -12 * 36e5);
   const hero = upcoming[0], later = upcoming.slice(1);
 
-  /* Next race */
   $("next").hidden = !hero;
   if (hero) {
     const ms = hero.t - now, dw = dayWidth(ms);
@@ -106,7 +99,6 @@ function render(stagger) {
     }
   }
 
-  /* Later races */
   $("later-wrap").hidden = !later.length;
   const key = later.map(r => r.name).join("|");
   if (key !== listKey) {
@@ -122,13 +114,13 @@ function render(stagger) {
   }
   if (stagger !== null) listRows.forEach((row, ri) => {
     const dw = dayWidth(row.r.t - now);
-    if (dw !== row.dw) { row.dw = dw; row.flaps = mkClock(row.clock, [[dw, "d"], [2, "h"]]); }  // e.g. 100 → 99 days
+    if (dw !== row.dw) { row.dw = dw; row.flaps = mkClock(row.clock, [[dw, "d"], [2, "h"]]); }
     const p = parts(row.r.t - now), s = pad(p.d, dw) + pad(p.h, 2);
     row.flaps.forEach((f, i) => setFlap(f, s[i], stagger ? 300 + ri * 90 + i * 45 : 0));
     row.clock.setAttribute("aria-label", `${p.d} days, ${p.h} hours to go`);
   });
 }
 
-render(null);                         // first frame: build tiles at zero
-setTimeout(() => render(true), 350);  // flip to the real countdown, cascading
+render(null);
+setTimeout(() => render(true), 350);
 setInterval(() => render(false), 1000);
