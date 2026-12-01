@@ -80,6 +80,13 @@ function build(today, dropped) {
   document.querySelectorAll("#doors .paper").forEach(p => p.addEventListener("animationend", e => { if (e.target.classList.contains("r")) p.remove(); }));
 
   if (ok(A.playlist)) { $("advent-all").href = A.playlist; $("advent-all").hidden = false; }
+  const D = A.donate || {};
+  if (ok(D.url)) {
+    $("advent-donate").href = D.url;
+    $("advent-donate-t").textContent = D.title || "Donate";
+    $("advent-donate-s").textContent = D.note || "";
+    $("advent-donate").hidden = false;
+  }
   if (ok(A.suggest)) { $("advent-suggest").href = A.suggest; $("advent-suggest").hidden = false; }
 }
 
