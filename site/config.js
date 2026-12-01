@@ -21,6 +21,13 @@ window.CONFIG = {
     dropTime: "18:00",
     finale:   true,
     suggest:  "https://ig.me/m/lifeoflucalisti",
+    // Charity button (hidden until url is set). Paste the DonorDrive page link
+    // from chicago-il.toysfortots.org -> "Fundraise Locally".
+    donate: {
+      url:   "",
+      title: "Donate to Toys for Tots Chicago",
+      note:  "I'm giving $300 + matching your donations up to $200",
+    },
     playlist: "",
     snow:     true,
     days: [
