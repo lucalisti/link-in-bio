@@ -20,6 +20,7 @@ function zoned(y, mo, d, h = 0, mi = 0) {
 const dayStart = n => zoned(SY, SM, SD + n - 1);
 const dropAt = n => zoned(SY, SM, SD + n - 1, DH, DM);
 const endAt = zoned(SY, 13, 1);
+const showAt = /^\d{4}-\d{2}-\d{2}$/.test(A.showFrom || "") ? zoned(...A.showFrom.split("-").map(Number)) : dayStart(1);
 
 const q = new URLSearchParams(location.search);
 const preview = q.has("day");
@@ -55,7 +56,7 @@ function build(today, dropped) {
 
   $("advent-title").innerHTML = SNOW + esc(A.title || "Advent Challenge");
   $("advent-sub").textContent =
-    today < 1 ? `${TOTAL} days · starts ${new Date(dayStart(1)).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" })}`
+    today < 1 ? `${TOTAL} days · starts ${new Date(dayStart(1)).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" })} · daily at ${DROP_LABEL}`
     : today > DOORS ? `${opened.filter(n => n <= TOTAL).length} of ${TOTAL} done`
     : today > TOTAL ? `Christmas Day finale · drops ${DROP_LABEL}`
     : `Day ${today} of ${TOTAL} · new episode ${DROP_LABEL}`;
@@ -69,7 +70,7 @@ function build(today, dropped) {
         + (isNew ? '<span class="paper" aria-hidden="true"><span class="lid l"></span><span class="lid r"></span></span>' : "")
         + "</li>";
     }
-    if (n === today) return `<li class="door shut today${fin}" aria-label="Day ${n}: today's challenge, coming soon"><span class="num">${n}</span><span class="tag">Today</span>${BOW}<span class="clock mini" id="gift-clock" role="img"></span></li>`;
+    if (n === Math.max(today, 1)) return `<li class="door shut today${fin}" aria-label="Day ${n}: ${today < 1 ? "first challenge" : "today's challenge"}, coming soon"><span class="num">${n}</span><span class="tag">${today === 0 ? "Tomorrow" : today < 1 ? "Day 1" : "Today"}</span>${BOW}<span class="clock mini" id="gift-clock" role="img"></span></li>`;
     if (n < today) return `<li class="door shut late${fin}" aria-label="Day ${n}: episode coming soon"><span class="num">${n}</span><span class="soon">Soon</span></li>`;
     if (fin) return `<li class="door shut finale" aria-label="Day ${n}: Christmas Day finale, not revealed yet"><span class="num">${n}</span>${STAR}<span class="tag">Finale</span></li>`;
     return `<li class="door shut" aria-label="Day ${n}: not revealed yet"><span class="num">${n}</span><span class="q" aria-hidden="true">?</span></li>`;
@@ -99,12 +100,12 @@ function tickGift(t, today) {
 
 function tick() {
   const t = now(), today = dayOf(t);
-  const on = preview || (t >= dayStart(1) && t < endAt);
+  const on = preview || (t >= showAt && t < endAt);
   $("advent").hidden = !on;
   if (!on) return;
   const dropped = today >= 1 && today <= DOORS && t >= dropAt(today), key = today + "|" + dropped;
   if (key !== shownKey) { shownKey = key; build(today, dropped); }
-  tickGift(t, today);
+  tickGift(t, Math.max(today, 1));
 }
 
 const sheet = $("sheet");

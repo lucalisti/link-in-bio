@@ -53,6 +53,7 @@ if (c.advent) {
   const chicagoToday = new Intl.DateTimeFormat("en-CA", { timeZone: a.timeZone || "America/Chicago" }).format(new Date());
   const dateOfDay = n => { const [y, m, d] = (a.start || "2000-01-01").split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n - 1)).toISOString().slice(0, 10); };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.start || "")) errors.push(`advent "start" must look like 2026-12-01`);
+  if (a.showFrom && (!/^\d{4}-\d{2}-\d{2}$/.test(a.showFrom) || a.showFrom > a.start)) errors.push(`advent "showFrom" must look like 2026-11-30 and be on or before "start"`);
   for (const k of ["playlist", "suggest"])
     if (a[k] && !/^https:\/\//.test(a[k])) errors.push(`advent "${k}" must start with https:// (or be "")`);
   if (a.dropTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(a.dropTime)) errors.push(`advent "dropTime" must look like "18:00" (24-hour)`);
