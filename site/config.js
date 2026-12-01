@@ -23,7 +23,7 @@ window.CONFIG = {
     finale:   true,
     suggest:  "https://ig.me/m/lifeoflucalisti",
     donate: {
-      url:   "https://toysfortots.donordrive.com/campaigns/1723",
+      url:   "https://toysfortots.donordrive.com/campaigns/lifeoflucalisti",
       until: "2026-12-25",
       title: "Donate to Toys for Tots Chicago",
       note:  "I'm buying $300 worth of toys to donate, then matching all donations after that",
