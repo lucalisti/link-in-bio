@@ -24,7 +24,7 @@ window.CONFIG = {
     // Charity button (hidden until url is set). Paste the DonorDrive page link
     // from chicago-il.toysfortots.org -> "Fundraise Locally".
     donate: {
-      url:   "",
+      url:   "https://toysfortots.donordrive.com/campaigns/1723",
       title: "Donate to Toys for Tots Chicago",
       note:  "I'm buying $300 worth of toys to donate, then matching all donations after that",
     },
