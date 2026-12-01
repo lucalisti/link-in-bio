@@ -26,7 +26,7 @@ window.CONFIG = {
       url:   "https://toysfortots.donordrive.com/campaigns/lifeoflucalisti",
       until: "2026-12-25",
       title: "Donate to Toys for Tots Chicago",
-      note:  "I'm buying $300 worth of toys to donate, then matching all donations after that",
+      note:  "I'm buying $250 worth of toys to donate, then matching all donations after that",
     },
     playlist: "",
     snow:     true,
