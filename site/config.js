@@ -18,6 +18,7 @@ window.CONFIG = {
   advent: {
     title:    "24 Days of Challenges",
     start:    "2026-12-01",
+    showFrom: "2026-11-30",
     dropTime: "18:00",
     finale:   true,
     suggest:  "https://ig.me/m/lifeoflucalisti",

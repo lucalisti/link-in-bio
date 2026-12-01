@@ -48,7 +48,9 @@ Shows from Dec 1 to Dec 31, right under the profile (races stay below). Gone on 
 | Past day not added yet | dashed "Soon" |
 | Day 25 (`finale: true`) | full-width banner with a gold star; the Christmas Day finale |
 
-Settings: `title`, `start`, `dropTime` (24h, Chicago; also shown in the subtitle), `finale`, `suggest` (the "Got a challenge for me?" DM link, `""` hides it), `playlist` (optional "Watch every episode" link), `snow`.
+Teaser: with `showFrom` set (e.g. the day before `start`), the calendar appears early with every door shut and Day 1 as the gift counting down to the first drop.
+
+Settings: `title`, `start`, `showFrom`, `dropTime` (24h, Chicago; also shown in the subtitle), `finale`, `suggest` (the "Got a challenge for me?" DM link, `""` hides it), `playlist` (optional "Watch every episode" link), `snow`.
 
 ### Daily routine
 After the episode is posted, add one line to `days` and push:
