@@ -56,7 +56,11 @@ if (c.advent) {
   if (a.showFrom && (!/^\d{4}-\d{2}-\d{2}$/.test(a.showFrom) || a.showFrom > a.start)) errors.push(`advent "showFrom" must look like 2026-11-30 and be on or before "start"`);
   for (const k of ["playlist", "suggest"])
     if (a[k] && !/^https:\/\//.test(a[k])) errors.push(`advent "${k}" must start with https:// (or be "")`);
-  if (a.dropTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(a.dropTime)) errors.push(`advent "dropTime" must look like "18:00" (24-hour)`);
+  if (a.donate) {
+    if (a.donate.url && !/^https:\/\//.test(a.donate.url)) errors.push(`advent.donate "url" must start with https:// (or be "")`);
+    if (a.donate.until && !/^\d{4}-\d{2}-\d{2}$/.test(a.donate.until)) errors.push(`advent.donate "until" must look like 2026-12-25`);
+  }
+  if (a.dropTime &&!/^([01]\d|2[0-3]):[0-5]\d$/.test(a.dropTime)) errors.push(`advent "dropTime" must look like "18:00" (24-hour)`);
   (a.days || []).forEach((d, i) => {
     const label = `advent day #${i + 1}${d && d.day ? ` (day ${d.day})` : ""}`;
     if (!Number.isInteger(d.day) || d.day < 1 || d.day > total) return errors.push(`${label}: "day" must be a number from 1 to ${total}`);

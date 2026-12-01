@@ -135,6 +135,11 @@ h2{font:400 .75rem var(--mono);color:var(--muted);text-transform:uppercase;lette
 @keyframes lid-l{to{transform:translateX(-110%) rotate(-10deg)}}
 @keyframes lid-r{to{transform:translateX(110%) rotate(10deg)}}
 
+@media (max-width:360px){
+  .clock.mini{--w:10px;--h:14px;--fs:9px;gap:2px;bottom:6px}
+  .clock.mini .unit{font-size:.42rem;margin-left:0}
+  .door .tag{font-size:.42rem;letter-spacing:.02em;right:5px}
+}
 .advent-donate{display:flex;flex-direction:column;align-items:center;gap:1px;padding:12px;border-radius:14px;
   background:#c62828;color:#fff;text-decoration:none;text-align:center;transition:filter .15s}
 .advent-donate:hover{filter:brightness(1.08)}

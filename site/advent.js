@@ -81,12 +81,13 @@ function build(today, dropped) {
 
   if (ok(A.playlist)) { $("advent-all").href = A.playlist; $("advent-all").hidden = false; }
   const D = A.donate || {};
-  if (ok(D.url)) {
+  const donateEnded = /^\d{4}-\d{2}-\d{2}$/.test(D.until || "") && today > dayOf(zoned(...D.until.split("-").map(Number)));
+  if (ok(D.url) && !donateEnded) {
     $("advent-donate").href = D.url;
     $("advent-donate-t").textContent = D.title || "Donate";
     $("advent-donate-s").textContent = D.note || "";
-    $("advent-donate").hidden = false;
   }
+  $("advent-donate").hidden = !ok(D.url) || donateEnded;
   if (ok(A.suggest)) { $("advent-suggest").href = A.suggest; $("advent-suggest").hidden = false; }
 }
 
