@@ -31,6 +31,10 @@ window.CONFIG = {
     playlist: "",
     snow:     true,
     days: [
+      { day: 1, title: "Santa Milk Mile", result: "10 mins",
+        ig: "https://www.instagram.com/reel/DganNZAiI1-/",
+        yt: "https://youtube.com/shorts/HLLcO9MWDbA",
+        tt: "https://www.tiktok.com/@lifeoflucalisti/video/7714407475990072606" },
     ],
   },
 
