@@ -26,7 +26,7 @@ window.CONFIG = {
     donate: {
       url:   "",
       title: "Donate to Toys for Tots Chicago",
-      note:  "I'm giving $300 + matching your donations up to $200",
+      note:  "I'm buying $300 worth of toys to donate, then matching all donations after that",
     },
     playlist: "",
     snow:     true,
