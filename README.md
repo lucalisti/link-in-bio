@@ -50,6 +50,12 @@ Shows from Dec 1 to Dec 31, right under the profile (races stay below). Gone on 
 
 Teaser: with `showFrom` set (e.g. the day before `start`), the calendar appears early with every door shut and Day 1 as the gift counting down to the first drop.
 
+### Donate card (`advent.donate`)
+A solid red card above the doors that links to the Toys for Tots Chicago fundraiser.
+- `url`: the DonorDrive campaign page (chicago-il.toysfortots.org → "Fundraise Locally"). `""` hides the card.
+- `title`, `note`: the two lines of text on the card.
+- `until`: last day it shows (Chicago time). Set to `2026-12-25`, so it hides itself on Dec 26 even if nobody touches the config. The calendar stays up through Dec 31.
+
 Settings: `title`, `start`, `showFrom`, `dropTime` (24h, Chicago; also shown in the subtitle), `finale`, `suggest` (the "Got a challenge for me?" DM link, `""` hides it), `playlist` (optional "Watch every episode" link), `snow`.
 
 ### Daily routine
