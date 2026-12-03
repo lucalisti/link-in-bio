@@ -123,8 +123,8 @@ $("doors").addEventListener("click", e => {
   const n = +b.dataset.day, c = byDay[n];
   $("sheet-day").textContent = n > TOTAL ? `Day ${n} · Christmas Day finale` : `Day ${n} of ${TOTAL}`;
   $("sheet-title").textContent = c.title;
-  $("sheet-res").textContent = c.result || "";
-  $("sheet-res").hidden = !c.result;
+  $("sheet-res").textContent = c.detail || c.result || "";
+  $("sheet-res").hidden = !(c.detail || c.result);
   const links = PLATFORMS.filter(([k]) => ok(c[k])).map(([k, icon]) => [c[k], icon, `Watch on ${LABELS[icon]}`]);
   if (ok(c.href)) links.push([c.href, null, "Watch the episode"]);
   $("sheet-links").innerHTML = links.map(([href, icon, label]) =>
