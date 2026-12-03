@@ -35,6 +35,10 @@ window.CONFIG = {
         ig: "https://www.instagram.com/reel/DganNZAiI1-/",
         yt: "https://youtube.com/shorts/HLLcO9MWDbA",
         tt: "https://www.tiktok.com/@lifeoflucalisti/video/7714407475990072606" },
+      { day: 2, title: "Burn 2,000 Calories",
+        ig: "https://www.instagram.com/reel/DgdxQ2dxP6J/",
+        yt: "https://youtube.com/shorts/ryCXZM_4HvA",
+        tt: "https://www.tiktok.com/@lifeoflucalisti/video/7714859231542873374" },
     ],
   },
 
