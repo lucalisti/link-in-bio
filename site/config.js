@@ -39,6 +39,10 @@ window.CONFIG = {
         ig: "https://www.instagram.com/reel/DgdxQ2dxP6J/",
         yt: "https://youtube.com/shorts/ryCXZM_4HvA",
         tt: "https://www.tiktok.com/@lifeoflucalisti/video/7714859231542873374" },
+      { day: 3, title: "315 lb Deadlift Max Reps", result: "40 reps", detail: "40 reps · 315 lb · 3 min",
+        ig: "https://www.instagram.com/reel/Dggb_qiC8_Q/",
+        yt: "https://youtube.com/shorts/KDzg8T-6h_8",
+        tt: "https://www.tiktok.com/@lifeoflucalisti/video/7715249699959131423" },
     ],
   },
 
