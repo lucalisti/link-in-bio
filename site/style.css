@@ -123,6 +123,7 @@ h2{font:400 .75rem var(--mono);color:var(--muted);text-transform:uppercase;lette
 .door.done > button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px;border-radius:10px}
 .door.done .num{color:var(--xmas)}
 .door .ttl{flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:.72rem;font-weight:500;line-height:1.25;text-wrap:balance}
+.door .ttl.long{-webkit-line-clamp:4;font-size:.64rem;line-height:1.2}
 .door .res{position:absolute;top:6px;right:7px;left:24px;text-align:right;font:600 .62rem/1 var(--mono);color:var(--pine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 @keyframes door{from{transform:perspective(400px) rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}

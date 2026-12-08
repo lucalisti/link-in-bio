@@ -46,6 +46,15 @@ const byDay = {};
 
 let shownKey = null, giftFlaps = null, giftState = null;
 
+function fitTitles() {
+  document.querySelectorAll("#doors .done .ttl").forEach(t => {
+    t.classList.remove("long");
+    if (t.scrollHeight > t.clientHeight + 1) t.classList.add("long");
+  });
+}
+addEventListener("resize", fitTitles);
+if (document.fonts) document.fonts.ready.then(fitTitles);
+
 function build(today, dropped) {
   giftFlaps = null; giftState = null;
   const opened = Object.keys(byDay).map(Number).filter(n => n < today || (n === today && dropped)).sort((a, b) => a - b);
@@ -77,6 +86,7 @@ function build(today, dropped) {
   }).join("");
 
   document.querySelectorAll("#doors .done:not(.fresh)").forEach((li, i) => li.style.setProperty("--i", i));
+  fitTitles();
   document.querySelectorAll("#doors .paper").forEach(p => p.addEventListener("animationend", e => { if (e.target.classList.contains("r")) p.remove(); }));
 
   if (ok(A.playlist)) { $("advent-all").href = A.playlist; $("advent-all").hidden = false; }
