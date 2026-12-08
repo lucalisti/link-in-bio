@@ -79,5 +79,6 @@ Add `?day=8` to the URL (Dec 8 at 2pm Chicago). Add `&time=17:58` to choose the 
 - `site/app.js`: profile, link cards, race flip clocks.
 - `site/advent.js`: the December calendar, gift countdown, episode card, unwrap, snowfall. Loads after `app.js` and reuses its helpers.
 - `site/style.css`: light/dark tokens at the top.
+- `index.html` loads the CSS/JS with `?v=YYYY-MM-DD`. When you change `style.css`, `app.js` or `advent.js`, bump that date (all four tags) so browsers don't mix a new file with an old cached one.
 - `scripts/check-config.js`: run in CI before every deploy.
 - `.github/workflows/deploy.yml`: pinned actions, least-privilege permissions, deploys only from `main`.
