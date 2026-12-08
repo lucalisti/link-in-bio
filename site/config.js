@@ -54,6 +54,10 @@ window.CONFIG = {
         ig: "https://www.instagram.com/reel/DgoNk0kisPG/",
         yt: "https://youtube.com/shorts/vJAmD4NzLAM",
         tt: "https://www.tiktok.com/@lifeoflucalisti/video/7716366219049307406" },
+      { day: 7, title: "Mariah Carey Push-up Challenge",
+        ig: "https://www.instagram.com/reel/DgqvZVjiADm/",
+        yt: "https://youtube.com/shorts/0BEkuO_4ies",
+        tt: "https://www.tiktok.com/@lifeoflucalisti/video/7716731320113597709" },
     ],
   },
 
