@@ -65,7 +65,7 @@ After the episode is posted, add one line to `days` and push:
 { day: 1, title: "Milk mile dressed as Santa", result: "9:58", ig: "https://instagram.com/reel/...", yt: "https://youtube.com/shorts/...", tt: "https://tiktok.com/@lifeoflucalisti/video/..." },
 ```
 
-Only `title` is required; missing platform links just don't get a button. The door fits about 8 characters of `result` (e.g. `"10 mins"`). For more stats, add `detail`, which shows on the tap-open card instead, e.g. `result: "59 mi", detail: "59 mi · 3,300 ft · 3h 48m"`. Day 25 uses the same format.
+Only `title` is required; missing platform links just don't get a button. The door fits about 8 characters of `result` (e.g. `"10 mins"`). For more stats, add `detail`, which shows on the tap-open card instead, e.g. `result: "59 mi", detail: "59 mi · 3,300 ft · 3h 48m"`. Add `failed: true` to show the result in red instead of green. Day 25 uses the same format.
 
 ### Keep the plan private
 - The challenge plan lives outside this repo (`~/Content/projects/2026-12-01_xmas24-24-days-of-challenges/README.md`).
@@ -79,5 +79,6 @@ Add `?day=8` to the URL (Dec 8 at 2pm Chicago). Add `&time=17:58` to choose the 
 - `site/app.js`: profile, link cards, race flip clocks.
 - `site/advent.js`: the December calendar, gift countdown, episode card, unwrap, snowfall. Loads after `app.js` and reuses its helpers.
 - `site/style.css`: light/dark tokens at the top.
+- `index.html` loads the CSS/JS with `?v=YYYY-MM-DD`. When you change `style.css`, `app.js` or `advent.js`, bump that date (all four tags) so browsers don't mix a new file with an old cached one.
 - `scripts/check-config.js`: run in CI before every deploy.
 - `.github/workflows/deploy.yml`: pinned actions, least-privilege permissions, deploys only from `main`.
