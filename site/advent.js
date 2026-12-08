@@ -65,7 +65,7 @@ function build(today, dropped) {
     const n = i + 1, c = byDay[n], fin = n > TOTAL ? " finale" : "";
     if (opened.includes(n)) {
       const isNew = fresh.has(n);
-      return `<li class="door done${fin}${isNew ? " fresh" : ""}"><button type="button" data-day="${n}" aria-label="Day ${n}: ${esc(c.title)}${c.result ? ", " + esc(c.result) : ""}">`
+      return `<li class="door done${fin}${c.failed ? " failed" : ""}${isNew ? " fresh" : ""}"><button type="button" data-day="${n}" aria-label="Day ${n}: ${esc(c.title)}${c.result ? ", " + esc(c.result) : ""}">`
         + `<span class="num">${n}</span><span class="ttl">${esc(c.title)}</span>${c.result ? `<span class="res">${esc(c.result)}</span>` : ""}</button>`
         + (isNew ? '<span class="paper" aria-hidden="true"><span class="lid l"></span><span class="lid r"></span></span>' : "")
         + "</li>";
@@ -125,6 +125,7 @@ $("doors").addEventListener("click", e => {
   $("sheet-title").textContent = c.title;
   $("sheet-res").textContent = c.detail || c.result || "";
   $("sheet-res").hidden = !(c.detail || c.result);
+  $("sheet-res").classList.toggle("failed", !!c.failed);
   const links = PLATFORMS.filter(([k]) => ok(c[k])).map(([k, icon]) => [c[k], icon, `Watch on ${LABELS[icon]}`]);
   if (ok(c.href)) links.push([c.href, null, "Watch the episode"]);
   $("sheet-links").innerHTML = links.map(([href, icon, label]) =>

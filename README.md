@@ -65,7 +65,7 @@ After the episode is posted, add one line to `days` and push:
 { day: 1, title: "Milk mile dressed as Santa", result: "9:58", ig: "https://instagram.com/reel/...", yt: "https://youtube.com/shorts/...", tt: "https://tiktok.com/@lifeoflucalisti/video/..." },
 ```
 
-Only `title` is required; missing platform links just don't get a button. The door fits about 8 characters of `result` (e.g. `"10 mins"`). For more stats, add `detail`, which shows on the tap-open card instead, e.g. `result: "59 mi", detail: "59 mi · 3,300 ft · 3h 48m"`. Day 25 uses the same format.
+Only `title` is required; missing platform links just don't get a button. The door fits about 8 characters of `result` (e.g. `"10 mins"`). For more stats, add `detail`, which shows on the tap-open card instead, e.g. `result: "59 mi", detail: "59 mi · 3,300 ft · 3h 48m"`. Add `failed: true` to show the result in red instead of green. Day 25 uses the same format.
 
 ### Keep the plan private
 - The challenge plan lives outside this repo (`~/Content/projects/2026-12-01_xmas24-24-days-of-challenges/README.md`).

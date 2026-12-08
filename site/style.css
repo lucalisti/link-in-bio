@@ -170,6 +170,7 @@ h2{font:400 .75rem var(--mono);color:var(--muted);text-transform:uppercase;lette
 .sheet-day{font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--xmas)}
 .sheet h3{margin:0;padding-right:36px;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .sheet-res{margin:0;font:600 1.1rem var(--mono);color:var(--pine)}
+.door.failed .res,.sheet-res.failed{color:var(--xmas)}
 .sheet-links{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .sheet-links a{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--card-line);border-radius:12px;color:inherit;text-decoration:none;font-weight:500;transition:background .15s}
 .sheet-links a:hover{background:var(--card-hover)}
