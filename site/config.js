@@ -58,6 +58,10 @@ window.CONFIG = {
         ig: "https://www.instagram.com/reel/DgqvZVjiADm/",
         yt: "https://youtube.com/shorts/0BEkuO_4ies",
         tt: "https://www.tiktok.com/@lifeoflucalisti/video/7716731320113597709" },
+      { day: 8, title: "Krillion in Freezing Lake Michigan", result: "Top 16%", detail: "Better than 84% of players",
+        ig: "https://www.instagram.com/reel/DgtUr5NxU9M/",
+        yt: "https://youtube.com/shorts/faHk3u0QG0M",
+        tt: "https://www.tiktok.com/@lifeoflucalisti/video/7717103586462813471" },
     ],
   },
 
